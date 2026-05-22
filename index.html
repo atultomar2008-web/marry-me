@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Marry Me? 💍</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:linear-gradient(135deg,#ffb6c1,#ffd1dc,#ffe4e1);
+    text-align:center;
+}
+
+h1{
+    color:#d63384;
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+img{
+    width:250px;
+    border-radius:20px;
+    margin-bottom:20px;
+}
+
+.buttons{
+    position:relative;
+    width:400px;
+    height:150px;
+}
+
+button{
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    font-size:1.2rem;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#yes{
+    background:#ff4d88;
+    color:white;
+}
+
+#no{
+    background:white;
+    color:#ff4d88;
+    position:absolute;
+    left:220px;
+    top:0;
+}
+
+#celebration{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(255,255,255,.95);
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:999;
+}
+
+#celebration h2{
+    color:#ff1493;
+    font-size:3rem;
+}
+
+.hearts{
+    position:absolute;
+    font-size:30px;
+    animation:float 4s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌸 Will You Marry Me? 💍</h1>
+
+<img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800"
+alt="Flowers">
+
+<div class="buttons">
+    <button id="yes">Yes ❤️</button>
+    <button id="no">No 😅</button>
+</div>
+
+<div id="celebration">
+    <h2>💖 YAY! SHE SAID YES! 💖</h2>
+    <h1>Forever Starts Today 🌹✨</h1>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 80);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+document.getElementById("yes").addEventListener("click", () => {
+
+    document.getElementById("celebration").style.display = "flex";
+
+    for(let i=0;i<80;i++){
+        const heart=document.createElement("div");
+        heart.classList.add("hearts");
+        heart.innerHTML=["💖","🌸","💕","💗"][Math.floor(Math.random()*4)];
+
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.animationDuration=(Math.random()*3+2)+"s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },5000);
+    }
+});
+</script>
+
+</body>
+</html>
